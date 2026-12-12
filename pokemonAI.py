@@ -439,6 +439,16 @@ passEntry = Entry(
 
 canva.create_window(100, 330, window=passEntry, anchor='w')
 
+goSingIn = canva.create_text(
+    250, 420,
+    text='Sign In: ', 
+    fill='#fff',
+    font='Arial 10 bold',
+    anchor='e',
+)
+
+canva.tag_bind(goSingIn, "<Button-1>", lambda event: secondWindow())
+
 pressBtn = Button(
     scw,
     text='Log In',
