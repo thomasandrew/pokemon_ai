@@ -17,6 +17,17 @@ scw.maxsize=400
 scw.minsize=500
 scw.resizable(False, False)
 
+def center_window(window):
+    window.update_idletasks()
+    
+    width = window.winfo_width()
+    height = window.winfo_height()
+
+    x = (window.winfo_screenwidth() // 2) - (width // 2)
+    y = (window.winfo_screenheight() // 2) - (height // 2)
+
+    window.geometry(f'{width}x{height}+{x}+{y}')    
+
 def btnWork():
 
     df = pd.read_csv('pokemon.csv')
@@ -88,6 +99,8 @@ def firstWindow():
     root.maxsize=400
     root.minsize=500
     root.resizable(False, False)
+
+    center_window(root)
 
     bg_image = Image.open('pokeimg.png').convert('RGBA')
 
@@ -253,6 +266,8 @@ def secondWindow():
     sc.maxsize=400
     sc.minsize=500
     sc.resizable(False, False)
+
+    center_window(sc)
     
     bg_im = Image.open('pokeimg.png').convert('RGBA')
     
@@ -367,6 +382,8 @@ scw.maxsize=400
 scw.minsize=500
 scw.resizable(False, False)
 
+center_window(scw)
+
 bg_ima = Image.open('pokeimg.png').convert('RGBA')
 
 overlay_colo = (0, 51, 102, 128)
@@ -439,9 +456,17 @@ passEntry = Entry(
 
 canva.create_window(100, 330, window=passEntry, anchor='w')
 
+goSingInTxt = canva.create_text(
+    240, 420,
+    text="Don't Have An Acoount? ", 
+    fill='#fff',
+    font='Arial 10 bold',
+    anchor='e',
+)
+
 goSingIn = canva.create_text(
-    250, 420,
-    text='Sign In: ', 
+    290, 420,
+    text='Sign Up', 
     fill='#fff',
     font='Arial 10 bold',
     anchor='e',
