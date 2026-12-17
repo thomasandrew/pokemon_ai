@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report
+from db import *
 
 scw = Tk()
 
@@ -16,6 +17,8 @@ scw.title('Pokemon AI')
 scw.maxsize=400
 scw.minsize=500
 scw.resizable(False, False)
+
+createDB()
 
 def center_window(window):
     window.update_idletasks()
@@ -242,7 +245,7 @@ def firstWindow():
 
     pressBtn = Button(
         root,
-        text='Clique Aqui',
+        text='Click Here',
         fg='#000',
         width=20,
         font='Arial 11 bold',
@@ -359,7 +362,17 @@ def secondWindow():
 
     def goBackMain():
         sc.destroy()
-        scw.deiconify()
+        scw.deiconify()    
+
+    goLogIn = canv.create_text(
+        290, 420,
+        text='Login page', 
+        fill='#fff',
+        font='Arial 10 bold',
+        anchor='e',
+    )
+    
+    canv.tag_bind(goLogIn, "<Button-1>", lambda event: goBackMain())        
 
     pressBtn = Button(
         sc,
@@ -367,7 +380,11 @@ def secondWindow():
         fg='#000',
         width=20,
         font='Arial 11 bold',
-        command= goBackMain  
+        command=lambda: register(
+            userEntr.get(),
+            emailEntry.get(),
+            passEntr.get()
+        )
     )
 
     pressBtn.pack(
@@ -474,13 +491,17 @@ goSingIn = canva.create_text(
 
 canva.tag_bind(goSingIn, "<Button-1>", lambda event: secondWindow())
 
+def loginGo():
+    if login(userEntry.get(), passEntry.get()):
+        firstWindow()
+
 pressBtn = Button(
     scw,
     text='Log In',
     fg='#000',
     width=20,
     font='Arial 11 bold',
-    command= firstWindow
+    command= loginGo
 )
 
 pressBtn.pack(
